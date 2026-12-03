@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="styles2.css">
+    <title>Рисовалка</title>
+</head>
+<body>
+  <div class="seredina">
+        <div class="square">
+            <div class="square2">
+                <b>холст</b>
+            </div>
+        </div>
+        
+        <div class="square3">
+           <canvas class="canvas" id="canvas"></canvas>
+            
+            <div class="painttoolbox">
+                <div class="buttons">
+                    <button type="button" class="button" id="eraser">🤡</button>
+                    <button type="button" class="button" id="pensil">✏️</button>
+                    <button type="button" class="button" id="increase">+</button>
+                    <button type="button" class="button" id="size-display" style="pointer-events: none; background: transparent; cursor: default;">10</button>
+                    <button type="button" class="button" id="decrease">−</button>
+                    <button type="button" class="button" id="undo">↺</button>
+                    <button type="button" class="button" id="redo">↻</button>
+                    <button type="button" class="button" id="clear">🗑️</button>
+                </div>    
+                <div class="color_panel">
+                    <button class="buttoncolor c-w" type="button" id="white"></button>
+                    <button class="buttoncolor c-r" type="button" id="red"></button>
+                    <button class="buttoncolor c-o" type="button" id="orange"></button>
+                    <button class="buttoncolor c-y" type="button" id="yellow"></button>
+                    <button class="buttoncolor c-g" type="button" id="green"></button>
+                    <button class="buttoncolor c-c" type="button" id="cyan"></button>
+                    <button class="buttoncolor c-b" type="button" id="blue"></button>
+                    <button class="buttoncolor c-pu" type="button" id="purple"></button>
+                    <button class="buttoncolor c-pi" type="button" id="pink"></button>
+                </div>
+            </div>
+        </div>
+  </div>
+  <script src="Untitled-1.js"></script>
+</body>
+</html>
