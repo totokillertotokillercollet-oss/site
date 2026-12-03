@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #cdb4db, #a2d2ff);
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+.seredina {
+    max-width: 1080px;
+    margin-inline: auto;
+    background-color: #E4C1F9;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Твой квадрат сверху */
+.square {
+    background-color: #FF99C8;
+    width: 100%;
+    height: 150px;
+    border-radius: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.square2 {
+    font-size: 24px;
+    color: #333;
+}
+
+/* Контейнер для рисовалки */
+.square3 {
+    background-color: #F08080;
+    width: 100%;
+    flex-grow: 1;
+    border-radius: 50px;
+    position: relative; /* Важно для позиционирования панели внутри */
+    overflow: hidden;   /* Чтобы холст не вылезал за скругления */
+}
+
+/* Сам холст (теперь на весь блок) */
+.canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FCDDEC;
+    touch-action: none;
+    cursor: pointer;
+    z-index: 1; /* Холст на заднем плане */
+}
+
+/* Панель инструментов (теперь поверх холста) */
+.painttoolbox {
+    position: absolute;
+    bottom: 20px; /* Отступ от нижнего края блока */
+    left: 50%;
+    transform: translateX(-50%); /* Центрируем по горизонтали */
+    width: calc(100% - 40px); /* Отступы по бокам */
+    max-width: 800px;
+    
+    background-color: #83C5BE;
+    border-radius: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 15px;
+    z-index: 10; /* Панель поверх холста */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Легкая тень для объема */
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.button {
+    background-color: #D0F4DE;
+    border: none;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+.button:active {
+    transform: scale(0.9);
+}
+
+#size-display {
+    font-weight: bold;
+    font-size: 18px;
+    width: 35px;
+    color: #333;
+}
+
+.color_panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.buttoncolor {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.buttoncolor:active {
+    transform: scale(0.9);
+}
+
+.c-w {
+    height: 40px;
+    width: 40px;
+    border: 2px solid #eee;
+}
+
+.c-r { background-color: #FFADAD; }
+.c-o { background-color: #FFD6A5; }
+.c-y { background-color: #FDFFB6; }
+.c-g { background-color: #CAFFBF; }
+.c-c { background-color: #9BF6FF; }
+.c-b { background-color: #A0C4FF; }
+.c-pu { background-color: #BDB2FF; }
+.c-pi { background-color: #FFC6FF; }
+
+/* --- АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ --- */
+@media (max-width: 600px) {
+    .seredina {
+        padding: 10px;
+    }
+
+    .square {
+        height: 100px;
+        border-radius: 50px;
+        margin-bottom: 10px;
+    }
+
+    .square3 {
+        border-radius: 30px;
+    }
+
+    .painttoolbox {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        border-radius: 20px;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .button {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .buttoncolor {
+        width: 25px;
+        height: 25px;
+    }
+
+    .c-w {
+        width: 35px;
+        height: 35px;
+    }
+}
